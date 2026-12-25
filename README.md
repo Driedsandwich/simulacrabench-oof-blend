@@ -17,7 +17,7 @@ For every scored item, a few candidate predictors are fitted on the visible rows
 
 Their 3-fold out-of-fold (OOF) predictions are scored with the grader's own transform (renormalise, mix with a flat 1e-3 floor, log). Convex blend weights are fitted on that loss by exponentiated gradient and shrunk slightly towards the marginal, then one temperature per item is chosen out of fold.
 
-Skip logic: when a gate's parent is GIVEN and the visible rows obey the rule exactly, the sentinel slot is deterministic. Otherwise whole-vector candidates (gate chain, learned P(asked), and a direct model with the sentinel as a class) are blended out of fold the same way.
+Skip logic: when a gate's parent is GIVEN and the visible rows obey the rule exactly, the sentinel slot is deterministic. If the parent is GIVEN but the rule does not hold exactly, a learned P(asked) is combined with P(answer | asked). When the parent is not GIVEN, whole-vector candidates (gate chain, learned P(asked), and a direct model with the sentinel as a class) are blended out of fold the same way.
 
 A single clock from module import splits the shared time budget across the three instruments in proportion to their work (visible rows x scored items) and drops candidates one by one as the deadline nears, ending at the marginal.
 
